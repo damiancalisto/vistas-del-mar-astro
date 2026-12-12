@@ -1,0 +1,55 @@
+---
+import type { CategoriaEquipamiento } from '../data/equipamiento';
+
+interface Props {
+  categoria: CategoriaEquipamiento;
+}
+
+const { categoria } = Astro.props;
+---
+
+<article
+  data-category={categoria.categoria}
+  class:list={[
+    'equipamiento-categoria group flex flex-col overflow-hidden rounded-card border border-slate-200/80 bg-white text-left shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-700/35 hover:shadow-lift',
+    categoria.ancha && 'col-span-full md:flex-row',
+  ]}
+>
+  <div
+    class:list={[
+      'relative shrink-0 overflow-hidden bg-sand-100',
+      categoria.ancha ? 'aspect-[4/3] w-full md:w-2/5 md:self-start' : 'h-48',
+    ]}
+  >
+    <img
+      src={categoria.imagen}
+      alt={categoria.imagenAlt}
+      loading="lazy"
+      class:list={[
+        'h-full w-full object-cover',
+        !categoria.ancha && 'transition duration-700 group-hover:scale-105',
+      ]}
+    />
+    {!categoria.ancha && (
+      <span class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/5 to-transparent"></span>
+    )}
+    <span
+      class="absolute bottom-4 left-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-slate-950/55 text-teal-200 shadow-lg backdrop-blur-md"
+    >
+      <i data-lucide={categoria.icono} class="equipamiento-icono h-5 w-5"></i>
+    </span>
+  </div>
+
+  <div class:list={['flex flex-1 flex-col gap-4 p-5 sm:p-7', categoria.ancha && 'md:justify-center']}>
+    <h2 class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] text-slate-900">{categoria.titulo}</h2>
+
+    <ul
+      class:list={[
+        'equipamiento-lista flex list-disc flex-col gap-2.5 pl-5 font-nunito text-[0.98rem] leading-[1.7] text-slate-700 marker:text-teal-700',
+        categoria.listaDoble && 'md:grid md:grid-cols-2 md:gap-x-8',
+      ]}
+    >
+      {categoria.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</article>
